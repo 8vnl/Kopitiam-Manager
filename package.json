@@ -1,0 +1,12 @@
+{
+  "name": "resto-manager",
+  "version": "0.1.0",
+  "description": "Restaurant sales and seating tracker",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
