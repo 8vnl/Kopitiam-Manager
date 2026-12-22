@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf3f8"/>
+      <stop offset="0.48" stop-color="#f7f7fa"/>
+      <stop offset="1" stop-color="#e9f0f6"/>
+    </linearGradient>
+    <radialGradient id="blue" cx="0.78" cy="0.18" r="0.62">
+      <stop offset="0" stop-color="#82baff" stop-opacity="0.48"/>
+      <stop offset="0.42" stop-color="#b9d8ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b9d8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="0.12" cy="0.88" r="0.68">
+      <stop offset="0" stop-color="#d5c8ef" stop-opacity="0.42"/>
+      <stop offset="0.48" stop-color="#dfe2f4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#dfe2f4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#base)"/>
+  <rect width="1600" height="1000" fill="url(#blue)"/>
+  <rect width="1600" height="1000" fill="url(#violet)"/>
+  <circle cx="1260" cy="210" r="210" fill="#ffffff" fill-opacity="0.24" filter="url(#blur)"/>
+  <circle cx="310" cy="790" r="260" fill="#ffffff" fill-opacity="0.34" filter="url(#blur)"/>
+  <path d="M-120 760 C260 610 470 820 760 690 C1040 560 1260 690 1720 430"
+        fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="140" filter="url(#blur)"/>
+</svg>
