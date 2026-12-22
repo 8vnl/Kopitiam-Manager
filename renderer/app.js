@@ -67,28 +67,7 @@ const scrollPositions = {};
 let reminderAudioContext = null,
   reminderBeepTimer = null,
   reminderSoundEnabled = false,
-  remindersCollapsed = false,
-  themeMode = "light";
-
-const applyTheme = () => {
-  document.documentElement.classList.toggle("dark", themeMode === "dark");
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", themeMode === "dark" ? "#111714" : "#f4f7f5");
-};
-
-const loadTheme = () => {
-  try {
-    themeMode =
-      localStorage.getItem("resto-manager-theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light");
-  } catch {
-    themeMode = "light";
-  }
-  applyTheme();
-};
+  remindersCollapsed = false;
 
 const lineTotal = (l) => (l.price + (l.extra || 0)) * l.qty;
 const seatTotal = (s) => s.orders.reduce((a, l) => a + lineTotal(l), 0);
@@ -974,8 +953,7 @@ function render() {
           `<button class="nav ${k === view ? "on" : ""}" data-act="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${v}</button>`,
       )
       .join("") +
-    `<div class="side-tools"><button class="nav theme-toggle" data-act="toggleTheme" role="switch" aria-checked="${themeMode === "dark"}" title="Switch to ${themeMode === "dark" ? "light" : "dark"} mode"><svg viewBox="0 0 24 24">${themeMode === "dark" ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>' : '<path d="M20 15.3A9 9 0 018.7 4a9 9 0 1011.3 11.3z"/>'}</svg><span>${themeMode === "dark" ? "Light mode" : "Dark mode"}</span></button>` +
-    `<button class="nav" data-act="exportBackup"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v4h14v-4"/></svg>Export backup</button>` +
+    `<div class="side-tools"><button class="nav" data-act="exportBackup"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v4h14v-4"/></svg>Export backup</button>` +
     `<button class="nav" data-act="importBackup"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 17v4h14v-4"/></svg>Import backup</button>` +
     `<button class="nav" data-act="openCsvFolder"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 10h18"/></svg>Open CSV exports</button></div>` +
     `<div class="bills"><small>Open bills</small><b>${idr(open)}</b><small>Sales today</small><b>${idr(S.sales.filter((b) => b.day === dayOf(Date.now())).reduce((a, b) => a + b.total, 0))}</b></div>`;
@@ -1290,16 +1268,6 @@ document.addEventListener("click", async (e) => {
       break;
     case "tab":
       view = d.v;
-      render();
-      break;
-    case "toggleTheme":
-      themeMode = themeMode === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("resto-manager-theme", themeMode);
-      } catch (error) {
-        console.warn("Could not save theme preference:", error);
-      }
-      applyTheme();
       render();
       break;
     case "toggleReminderSound":
@@ -2075,7 +2043,6 @@ document.addEventListener("keydown", (e) => {
 });
 
 (async () => {
-  loadTheme();
   S = (await window.api.load()) || defaults();
   view = "home";
   S.canvas ||= { w: 1000, h: 640 };
